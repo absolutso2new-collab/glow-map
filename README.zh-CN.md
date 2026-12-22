@@ -4,6 +4,10 @@
 
 自托管实时好友地图与社交聊天应用，灵感源自 Zenly / Blink（React + TypeScript + Fastify + WebSockets + Capacitor Android + Electron）。实时查看好友位置、电量与移动速度，支持文字/图片/语音/贴纸聊天和碰一碰互动。
 
+![Glow Demo](docs/media/glow_demo.gif)
+
+![Glow Preview](docs/media/glow_preview.png)
+
 ## 核心功能
 - **实时地图**：好友实时位置、电量百分比、移动速度与智能地点标记。
 - **丰富聊天**：支持文字、图片、语音消息、贴纸、表情回应与全屏互动特效。
