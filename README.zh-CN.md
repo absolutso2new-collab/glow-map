@@ -11,20 +11,12 @@
 - **多端支持**：Web、Windows 桌面端（Electron）与 Android（Capacitor）。
 - **100% 自托管**：通过 `VITE_SERVER_URL` 指向自己的服务器，使用无版权合成音效。
 
-## 快速开始
-1. 复制 `.env.example` 为 `.env` 并配置 `VITE_SERVER_URL` 与 `ALLOWED_ORIGIN_DOMAIN`。
-2. 启动服务端：
-```powershell
-cd server
-npm install
-npm run dev
-```
-3. 启动客户端：
-```powershell
-cd client
-npm install
-npm run dev
-```
+## 快速开始（自建 Render 服务器 + PC + Android）
+1. **部署自己的服务端**（使用仓库内置的 `render.yaml` / `Dockerfile` 免费部署到 [Render](https://render.com/)，或本地运行 `cd server && npm install && npm run dev`）。
+2. 在 Windows 上运行 **`Setup-Glow.bat`**：
+   - 输入你的服务器地址（例如 `https://my-glow.onrender.com` 或 `http://localhost:3000`）。
+   - 选择构建目标：**Windows 桌面端（`.exe`）**、**Android（`.apk`）** 或 **全部构建**。
+3. 将生成的 `.exe` / `.apk` 分享给朋友即可连接到你的私人服务器！
 
 ## 许可证
 MIT — 详见 [LICENSE](LICENSE)。

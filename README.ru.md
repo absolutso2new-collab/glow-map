@@ -11,20 +11,12 @@ Self-hosted приложение «друзья на живой карте» в 
 - **Кроссплатформенность**: Web, Windows (Electron) и Android (Capacitor).
 - **Полностью свой сервер**: настраивается через `VITE_SERVER_URL`, локальная БД, чистые синтезированные звуки без сторонних ассетов.
 
-## Быстрый старт
-1. Скопируйте `.env.example` в `.env` и укажите `VITE_SERVER_URL` и `ALLOWED_ORIGIN_DOMAIN`.
-2. Запустите сервер:
-```powershell
-cd server
-npm install
-npm run dev
-```
-3. Запустите клиент:
-```powershell
-cd client
-npm install
-npm run dev
-```
+## Быстрый старт (Свой сервер на Render + ПК + Android)
+1. **Поднимите свой сервер** (бесплатно на [Render](https://render.com/) по готовому `render.yaml` / `Dockerfile`, либо локально: `cd server && npm install && npm run dev`).
+2. **Запустите `Setup-Glow.bat`** на Windows:
+   - Введите адрес своего сервера (например `https://my-glow.onrender.com` или `http://localhost:3000`).
+   - Выберите сборку: **Windows ПК (`.exe`)**, **Android (`.apk`)** или **оба сразу**.
+3. Раздайте собранные `.exe` / `.apk` друзьям — все будут подключены к вашему личному серверу!
 
 ## Лицензия
 MIT — см. [LICENSE](LICENSE).

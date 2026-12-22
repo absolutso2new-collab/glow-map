@@ -11,20 +11,12 @@ Self-hosted live friend map & social messenger in the spirit of Zenly / Blink (R
 - **Multi-Platform**: Web, Windows Desktop (Electron), and Android (Capacitor).
 - **100% Self-Hosted**: bring your own server (`VITE_SERVER_URL`), local SQLite/Postgres database, and royalty-free procedural sounds.
 
-## Quick Start
-1. Copy `.env.example` to `.env` and configure `VITE_SERVER_URL` and `ALLOWED_ORIGIN_DOMAIN`.
-2. Start the server:
-```powershell
-cd server
-npm install
-npm run dev
-```
-3. Start the client:
-```powershell
-cd client
-npm install
-npm run dev
-```
+## Quick Start (Self-Hosted: Render + PC + Android)
+1. **Deploy your own server** (free on [Render](https://render.com/) using the included `render.yaml` / `Dockerfile`, or run locally with `cd server && npm install && npm run dev`).
+2. **Run `Setup-Glow.bat`** on Windows:
+   - Enter your server URL (e.g. `https://my-glow.onrender.com` or `http://localhost:3000`).
+   - Choose what to build: **Windows PC (`.exe`)**, **Android (`.apk`)**, or **both**.
+3. Share the built `.exe` / `.apk` with your friends — everyone connects to your own private server!
 
 ## License
 MIT — see [LICENSE](LICENSE).
