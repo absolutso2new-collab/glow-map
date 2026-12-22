@@ -1,0 +1,70 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace "app.glow.mobile"
+    compileSdk rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "app.glow.mobile"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 36
+        versionName "3.17.3"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    buildTypes {
+        // Приложение выпускаем сборкой debug (подпись та же, что у установленных — обновление поверх работает),
+        // поэтому «отлаживаемость» выключаем явно: без неё нет chrome://inspect, run-as и подключения отладчика.
+        // Для себя: GLOW_DEBUGGABLE=1 перед сборкой включает всё обратно
+        // R8: сжатие и обфускация классов app.glow.mobile.* (правила — proguard-rules.pro). Оптимизация выключена
+        // (proguard-android.txt), ресурсы не режем: меняются только имена и удаляется неиспользуемый код.
+        // GLOW_NO_MINIFY=1 перед сборкой отключает R8 (на случай проверки «ломает ли это сборка»)
+        debug {
+            debuggable System.getenv('GLOW_DEBUGGABLE') == '1'
+            minifyEnabled System.getenv('GLOW_NO_MINIFY') != '1'
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+        release {
+            minifyEnabled System.getenv('GLOW_NO_MINIFY') != '1'
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+    // Фоновая геопозиция (LocationService) и свой обработчик push (PushService)
+    implementation 'com.google.android.gms:play-services-location:21.1.0'
+    implementation 'com.google.firebase:firebase-messaging:23.3.1'
+    // Зашифрованное хранилище токена сессии (EncryptedSharedPreferences)
+    implementation 'androidx.security:security-crypto:1.0.0'
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

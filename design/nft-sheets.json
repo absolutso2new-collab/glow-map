@@ -1,0 +1,178 @@
+{
+ "nft-01": [
+  "cake_slice",
+  "bubbly",
+  "party_hat",
+  "surprise_box",
+  "firework",
+  "snow_globe",
+  "xmas_tree",
+  "gingerbread",
+  "candy_cane"
+ ],
+ "nft-02": [
+  "love_note",
+  "heart_bear",
+  "dome_rose",
+  "cupid_bow",
+  "choco_heart",
+  "lipstick",
+  "love_potion",
+  "twin_rings",
+  "heart_balloon"
+ ],
+ "nft-03": [
+  "wizard_hat",
+  "star_wand",
+  "cauldron",
+  "spell_book",
+  "magic_mirror",
+  "amethyst",
+  "rune_stone",
+  "fairy_jar",
+  "phoenix_feather"
+ ],
+ "nft-04": [
+  "jack_lantern",
+  "ghost_lantern",
+  "black_cat",
+  "witch_broom",
+  "flower_skull",
+  "voodoo_doll",
+  "bat_coffin",
+  "web_spider",
+  "candy_bucket"
+ ],
+ "nft-05": [
+  "hoodie_bear",
+  "astro_bear",
+  "balloon_bear",
+  "bunny_plush",
+  "kitten_plush",
+  "frog_plush",
+  "cool_duck",
+  "dino_plush",
+  "scarf_penguin"
+ ],
+ "nft-06": [
+  "ramen",
+  "triple_cone",
+  "donut_stack",
+  "cherry_cupcake",
+  "macarons",
+  "sushi_set",
+  "cheesy_pizza",
+  "boba",
+  "cocoa"
+ ],
+ "nft-07": [
+  "chunky_sneaker",
+  "heart_shades",
+  "backwards_cap",
+  "gold_chain",
+  "diamond_ring",
+  "mini_bag",
+  "red_heel",
+  "beanie",
+  "gold_watch"
+ ],
+ "nft-08": [
+  "retro_console",
+  "vr_headset",
+  "sticker_phone",
+  "glow_headphones",
+  "record_player",
+  "instant_camera",
+  "walkie_talkie",
+  "rgb_mouse",
+  "pixel_pet"
+ ],
+ "nft-09": [
+  "trophy_cup",
+  "gold_medal",
+  "boxing_glove",
+  "basketball",
+  "flame_skate",
+  "surfboard",
+  "football_boots",
+  "dumbbell",
+  "racing_helmet"
+ ],
+ "nft-10": [
+  "toy_rocket",
+  "ufo",
+  "ringed_planet",
+  "astro_helmet",
+  "meteor",
+  "star_jar",
+  "moon_lamp",
+  "satellite",
+  "alien_plush"
+ ],
+ "nft-11": [
+  "potted_cactus",
+  "bonsai",
+  "sunflower",
+  "lucky_clover",
+  "mushroom_house",
+  "tulip_bouquet",
+  "sakura_branch",
+  "ice_crystal",
+  "rainbow_cloud"
+ ],
+ "nft-12": [
+  "sleepy_fox",
+  "round_owl",
+  "axolotl",
+  "orange_capy",
+  "sloth",
+  "red_panda",
+  "hedgehog",
+  "koala",
+  "chameleon"
+ ],
+ "nft-13": [
+  "golden_key",
+  "pearl_shell",
+  "pirate_hat",
+  "ancient_vase",
+  "gold_compass",
+  "hourglass",
+  "gold_piggy",
+  "ruby_scepter",
+  "emerald"
+ ],
+ "nft-14": [
+  "evil_eye",
+  "dreamcatcher",
+  "sun_card",
+  "yin_yang",
+  "lucky_cat",
+  "horseshoe",
+  "fortune_cookie",
+  "hamsa",
+  "moon_pendant"
+ ],
+ "nft-15": [
+  "bolt_guitar",
+  "retro_mic",
+  "snare_drum",
+  "saxophone",
+  "mini_piano",
+  "vinyl",
+  "maracas",
+  "music_box",
+  "violin"
+ ],
+ "nft-16": [
+  "puzzle_cube",
+  "yoyo",
+  "windup_robot",
+  "race_car",
+  "kite",
+  "paper_plane",
+  "toy_brick",
+  "spin_top",
+  "jack_box"
+ ]
+}

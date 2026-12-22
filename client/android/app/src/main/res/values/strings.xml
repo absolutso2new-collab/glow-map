@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Glow</string>
+    <string name="title_activity_main">Glow</string>
+    <string name="package_name">app.glow.mobile</string>
+    <string name="custom_url_scheme">app.glow.mobile</string>
+</resources>

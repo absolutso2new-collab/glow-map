@@ -1,0 +1,732 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  color-scheme: dark;
+  font-family: Montserrat, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+input,
+textarea {
+  user-select: text;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(button, a, [role='tab']):focus-visible {
+  outline: 3px solid #b49cff;
+  outline-offset: 2px;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+}
+
+textarea {
+  scrollbar-width: none;
+}
+textarea::-webkit-scrollbar {
+  display: none;
+}
+
+.font-display {
+  letter-spacing: -0.02em;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #3A3A3D;
+  border-radius: 6px;
+}
+
+/* ---------- тема 3.0 ---------- */
+
+/* Главная кнопка как в Blink: светлая, чёрный текст заглавными, при нажатии чуть сжимается */
+.btn-glow {
+  background: #f2f2f2;
+  color: #000;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  border-radius: 22px;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+.btn-glow:active:not(:disabled) {
+  transform: scale(0.97);
+  background: #dcdcdc;
+}
+.btn-glow:disabled {
+  background: #2c2c2e;
+  color: #8e8e93;
+}
+
+/* Заголовок страницы вкладки: «друзья», «чаты», «маркет» */
+.page-title {
+  font-family: Montserrat, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-transform: lowercase;
+}
+
+.text-glow {
+  background: linear-gradient(90deg, #9b8cff, #52d8c8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- карта ---------- */
+
+.maplibregl-ctrl-attrib {
+  font-size: 9px !important;
+  opacity: 0.55;
+}
+.maplibregl-ctrl-bottom-right {
+  bottom: calc(var(--safe-bottom) + 2px) !important;
+}
+
+.pin {
+  --c: #ff3e9a;
+  /* Метки едут по карте и при наклоне 3D-камеры: держим их на отдельном GPU-слое */
+  will-change: transform;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: filter 0.4s;
+}
+.pin-bubble {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--c);
+  padding: 4px;
+  box-shadow: 0 8px 18px -6px rgba(27, 20, 64, 0.45);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.pin-bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  width: 16px;
+  height: 16px;
+  background: var(--c);
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 3px;
+  z-index: -1;
+}
+.pin:hover .pin-bubble,
+.pin.is-selected .pin-bubble {
+  transform: scale(1.12) translateY(-3px);
+}
+.pin-face {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Montserrat, sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--c);
+}
+.pin-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pin-name {
+  margin-top: 12px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #fff;
+  font-family: Montserrat, sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  color: #1b1440;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px -3px rgba(27, 20, 64, 0.3);
+}
+.pin-chip {
+  position: absolute;
+  top: -6px;
+  right: -12px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #1b1440;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+  border: 2px solid #fff;
+}
+.pin-chip.low {
+  background: #ff4d4d;
+}
+.pin-chip.charging {
+  background: #22d69b;
+  color: #1b1440;
+}
+.pin-speed {
+  position: absolute;
+  top: -10px;
+  left: -16px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #ffd23f;
+  color: #1b1440;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+  border: 2px solid #fff;
+}
+.pin-dot {
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #22d69b;
+  border: 3px solid #fff;
+}
+.pin.is-away {
+  filter: saturate(0.35) opacity(0.85);
+}
+.pin.is-me .pin-bubble {
+  width: 64px;
+  height: 64px;
+}
+.pin-pulse {
+  position: absolute;
+  top: 29px;
+  left: 50%;
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  border-radius: 50%;
+  background: var(--c);
+  opacity: 0.35;
+  animation: pin-pulse 2.4s ease-out infinite;
+  z-index: -2;
+}
+@keyframes pin-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin-pulse {
+    animation: none;
+  }
+}
+
+/* полоска «печатает…» */
+.typing-dots span {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 1.5px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: typing 1.1s infinite ease-in-out;
+}
+.typing-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+/* ---------- слой эффектов (броски, попадания, хвосты) ---------- */
+
+.fx-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  pointer-events: none;
+  overflow: hidden;
+}
+.fx-layer > * {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform, opacity;
+}
+.fx-sprite {
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+}
+.fx-flash,
+.fx-ring,
+.fx-smoke {
+  border-radius: 9999px;
+}
+.fx-ring {
+  border: 5px solid #fff;
+}
+.fx-smoke {
+  background: radial-gradient(circle, rgba(235, 235, 240, 0.95), rgba(190, 190, 200, 0.5) 60%, transparent 72%);
+  filter: blur(1px);
+}
+.fx-ray {
+  width: 6px;
+  height: 36px;
+  border-radius: 6px;
+  transform-origin: 50% 100%;
+}
+.fx-confetti {
+  width: 8px;
+  height: 13px;
+  border-radius: 2px;
+}
+.fx-combo {
+  font-family: Unbounded, system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 46px;
+  line-height: 1;
+  color: #0b0b0f;
+  -webkit-text-stroke: 7px #fff;
+  paint-order: stroke fill;
+  letter-spacing: -0.04em;
+  transform: translate(-50%, -50%);
+  text-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- места на карте ---------- */
+.place-pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+.place-pin img {
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+}
+.place-pin span {
+  margin-top: -4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(11, 11, 15, 0.82);
+  color: #fff;
+  font-family: Montserrat, sans-serif;
+  font-weight: 800;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.pin-place {
+  display: block;
+  margin-top: 1px;
+  font-family: Montserrat, sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  color: #6c4bff;
+  text-align: center;
+}
+.fx-layer.fx-tails {
+  z-index: 15;
+}
+/* Ореол вокруг моей метки — свой цвет из вкладки «дизайн» (по умолчанию цвет профиля) */
+.pin.is-me .pin-bubble,
+.pin.is-me .pin-bubble::after,
+.pin.is-me .pin-pulse {
+  background: var(--halo, var(--c));
+}
+.pin.is-me .pin-bubble {
+  box-shadow: 0 0 24px -4px var(--halo, transparent), 0 8px 18px -6px rgba(27, 20, 64, 0.45);
+}
+
+/* Liquid glass: преломление ставит JS (liquidGlass.ts) в backdrop-filter; здесь — тонировка и грань.
+   Одно стекло везде: где SVG-фильтр в backdrop-filter не умеют (Safari), остаётся то же стекло с размытием.
+   Грань — один ровный бордер 1px: внутренние тени и кольцо-блик давали второй контур внутри капсулы */
+html.liquid .glass {
+  background: rgba(24, 24, 30, 0.26) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  backdrop-filter: blur(14px) saturate(1.6);
+  box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.65) !important;
+}
+
+/* Стеклянные плашки внутри страниц (поиск, баланс звёзд, плитки «добавить», кнопки): сама страница уже размыта,
+   поэтому здесь — свет сверху, светлая грань и блик по диагонали, без второго backdrop-filter (он на мобильных дорогой) */
+.glass-chip {
+  position: relative;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 38%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 48%, rgba(255, 255, 255, 0.09) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -10px 16px -12px rgba(255, 255, 255, 0.14),
+    0 10px 22px -14px rgba(0, 0, 0, 0.65);
+}
+html:not(.liquid) .glass-chip {
+  background: #232325;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+/* Стекло витрины поверх стикера в блистере и хвоста: блик в углу и светлая кромка */
+.vitrine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.07) 20%, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, 0.08) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -24px 30px -26px rgba(255, 255, 255, 0.24);
+}
+
+/* Хвост живёт внутри метки: начало координат — центр аватара, частицы под аватаром и едут вместе с меткой */
+.pin-body {
+  display: contents;
+}
+.pin-tail {
+  position: absolute;
+  left: 50%;
+  top: 29px;
+  width: 0;
+  height: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.pin.is-me .pin-tail {
+  top: 32px;
+}
+.pin-tail > * {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform, opacity;
+}
+.pin-tail .fx-sprite {
+  filter: none;
+}
+.map-off .pin-tail {
+  display: none;
+}
+
+/* Карта закрыта страницей — бесконечные анимации меток на паузе */
+.map-off .pin-pulse {
+  animation-play-state: paused;
+}
+.map-off .fx-tails {
+  display: none;
+}
+/* Частицы хвоста мелкие: тень на каждой — лишняя работа для GPU */
+.fx-tails .fx-sprite {
+  filter: none;
+}
+.map-off .fx-combo {
+  display: none;
+}
+
+/* Новое сообщение в открытом чате появляется плавно, а не рывком */
+.bubble-in {
+  animation: bubble-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bubble-in {
+    animation: none;
+  }
+}
+
+/* ---------- свечения страниц как в Blink ---------- */
+
+/* Мягкий приглушённый ореол по центру над заголовком: симметричный, без резких пятен */
+.page-glow-top {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  top: -180px;
+  left: -20%;
+  right: -20%;
+  height: 420px;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(124, 77, 255, 0.2) 0%, rgba(176, 90, 220, 0.1) 45%, transparent 100%);
+}
+/* Едва заметное свечение снизу, за панелью разделов */
+.page-glow-bottom {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  left: -20%;
+  right: -20%;
+  bottom: -60px;
+  height: 240px;
+  background: radial-gradient(50% 60% at 50% 100%, rgba(255, 62, 154, 0.16) 0%, rgba(124, 77, 255, 0.07) 55%, transparent 100%);
+}
+
+/* ---------- шторка как в iOS/Blink: страница позади отъезжает вглубь ---------- */
+
+#root {
+  transition: transform 0.42s cubic-bezier(0.32, 0.72, 0, 1), border-radius 0.42s cubic-bezier(0.32, 0.72, 0, 1);
+  transform-origin: 50% 100%;
+}
+html.sheet-open #root {
+  transform: scale(0.93);
+  border-radius: 28px;
+  overflow: hidden;
+}
+/* За уменьшенной страницей — глубокий чёрный, без цветных переливов */
+html.sheet-open body {
+  background: #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root {
+    transition: none;
+  }
+}
+
+/* ---------- стеклянные страницы: друзья, чаты, маркет, профиль ---------- */
+
+/* Одно стекло для телефона, ПК и всех сборок: карта под страницей просвечивает и размыта */
+.page-glass {
+  background: rgba(14, 14, 20, 0.62);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* ---------- плитки подарков ---------- */
+
+/* Плитки за экраном браузер не рисует вовсе: сетка из десятков подарков прокручивается без рывков */
+.gift-tile {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 120px;
+}
+.gift-tile-in {
+  animation: gift-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@keyframes gift-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Диагональная лента с номером в правом верхнем углу, как у подарков Telegram */
+.gift-ribbon {
+  position: absolute;
+  top: 13px;
+  right: -27px;
+  width: 84px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(45deg);
+  background: rgba(0, 0, 0, 0.28);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Длинные списки маркета: карточки за экраном не рисуются.
+   content-visibility: auto обрезает всё, что вылезает за коробку, — а блистер наклонён и поднимается при наведении,
+   поэтому его подвес («головка») срезался сверху. Запас в коробке и такой же отрицательный отступ: раскладка не меняется */
+.cv-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 210px;
+  padding: 12px 10px 6px;
+  margin: -12px -10px -6px;
+}
+
+/* Покачивание стикеров и хвостов в маркете: на GPU, без JS на каждом кадре */
+.blister-float {
+  animation: blister-float 3.4s ease-in-out infinite;
+}
+@keyframes blister-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.tail-float {
+  animation: tail-float 2.4s ease-in-out infinite;
+}
+@keyframes tail-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(var(--ty, -6px)) rotate(var(--tr, 8deg));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blister-float,
+  .tail-float {
+    animation: none;
+  }
+}
+
+/* Под шапкой маркета содержимое плавно уходит в прозрачность, а не обрубается по линии */
+.scroll-fade-top {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 16px);
+}
+
+/* Одно стекло для плавающих панелей: меню стикеров, шторки, окна профиля. Карта и страница под ними просвечивают размытыми */
+.glass-panel {
+  background: rgba(14, 14, 20, 0.62);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- водная волна при нажатии (waterRipple.ts) ---------- */
+
+/* Слой под содержимым: обрезает волну по скруглённым краям элемента, не обрезая сам элемент */
+.liquid-ripple-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.liquid-ripple-wave {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.1);
+  opacity: 0;
+  /* Мягкое кольцо без резкой кромки: яркость плавно нарастает к гребню и так же плавно уходит */
+  background: radial-gradient(circle, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.08) 34%, rgba(255, 255, 255, 0.22) 58%, rgba(255, 255, 255, 0.34) 76%, rgba(255, 255, 255, 0.1) 90%, rgba(255, 255, 255, 0) 100%);
+  will-change: transform, opacity;
+  animation: liquid-ripple 1500ms cubic-bezier(0.22, 0.5, 0.25, 1) forwards;
+}
+/* Вторая, запаздывающая волна внутри первой: получается рябь, а не одна вспышка */
+.liquid-ripple-wave::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0;
+  transform: scale(0.1);
+  animation: liquid-ripple-trail 1300ms cubic-bezier(0.22, 0.5, 0.25, 1) 200ms forwards;
+}
+@keyframes liquid-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.1);
+    opacity: 0;
+  }
+  28% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0;
+  }
+}
+@keyframes liquid-ripple-trail {
+  0% {
+    transform: scale(0.1);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .liquid-ripple-wave {
+    display: none;
+  }
+}
+
+/* Иконка вкладки: при нажатии сжимается до 0.88 за 90 мс, при отпускании упруго пружинит с перелётом */
+.tab-icon {
+  transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.tab-btn:active .tab-icon {
+  transform: scale(0.88);
+  transition-duration: 0.09s;
+  transition-timing-function: ease-out;
+}

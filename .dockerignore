@@ -1,0 +1,8 @@
+**/node_modules
+**/dist
+dist-bin
+_old
+_backup_old_version.zip
+client/android
+server/data
+**/*.log

@@ -1,0 +1,29 @@
+{
+  "appId": "app.glow.desktop",
+  "productName": "Glow",
+  "copyright": "Glow",
+  "directories": {
+    "output": "../dist-bin",
+    "buildResources": "build"
+  },
+  "files": ["dist/**/*", "electron/**/*", "package.json", "!node_modules/**/*"],
+  "asar": true,
+  "electronLanguages": ["ru", "en-US"],
+  "afterPack": "scripts/after-pack.cjs",
+  "win": {
+    "target": [{ "target": "nsis", "arch": ["x64"] }],
+    "icon": "build/icon.png",
+    "artifactName": "Glow-${version}.exe"
+  },
+  "nsis": {
+    "oneClick": true,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": false,
+    "runAfterFinish": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Glow",
+    "deleteAppDataOnUninstall": false,
+    "differentialPackage": false
+  }
+}

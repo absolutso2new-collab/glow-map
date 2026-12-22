@@ -1,0 +1,17 @@
+# Деплой на Render.com: New → Blueprint → выбрать репозиторий с этим файлом.
+# Бесплатный тариф: диска нет, поэтому все данные (аккаунты, переписка, фото,
+# голосовые) хранятся в бесплатной базе Postgres на neon.tech.
+# Строку подключения Render спросит при создании Blueprint (DATABASE_URL).
+# Каждый push в GitHub автоматически пересобирает сервер; данные в Neon остаются.
+services:
+  - type: web
+    name: glow
+    runtime: docker
+    plan: free
+    # Тот же регион, что и у базы в Neon (AWS Frankfurt), — меньше задержка
+    region: frankfurt
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false

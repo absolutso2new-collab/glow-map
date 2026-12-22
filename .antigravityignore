@@ -1,0 +1,10 @@
+# Node / Web / Old archives & binaries
+dist-bin/
+_old/
+**/node_modules/
+**/dist/
+**/build/
+package-lock.json
+.git/
+*.exe
+*.log
