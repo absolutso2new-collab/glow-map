@@ -4,9 +4,14 @@
 
 Self-hosted приложение «друзья на живой карте» в духе Zenly и Blink (React + TypeScript + Fastify + WebSockets + Capacitor Android + Electron). Показывает, где друзья, их заряд и скорость, позволяет переписываться и кидать «бампы».
 
-![Glow Demo](docs/media/glow_demo.gif)
+![Glow Walkthrough](docs/media/glow_walkthrough.gif)
 
-![Glow Preview](docs/media/glow_preview.png)
+### Скриншоты
+| Живая карта | Друзья |
+| :---: | :---: |
+| ![Карта](docs/media/glow_map.png) | ![Друзья](docs/media/glow_friends.png) |
+| **Маркет** | **Профиль** |
+| ![Маркет](docs/media/glow_market.png) | ![Профиль](docs/media/glow_profile.png) |
 
 ## Возможности
 - **Живая карта**: геолокация друзей в реальном времени, заряд батареи, скорость движения и умные места.

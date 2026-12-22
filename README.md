@@ -4,9 +4,14 @@
 
 Self-hosted live friend map & social messenger in the spirit of Zenly / Blink (React + TypeScript + Fastify + WebSockets + Capacitor Android + Electron). See where friends are, their battery level and speed, chat with text/photos/voice/stickers, and send bumps.
 
-![Glow Demo](docs/media/glow_demo.gif)
+![Glow Walkthrough](docs/media/glow_walkthrough.gif)
 
-![Glow Preview](docs/media/glow_preview.png)
+### Screenshots
+| Live Map | Friends |
+| :---: | :---: |
+| ![Map](docs/media/glow_map.png) | ![Friends](docs/media/glow_friends.png) |
+| **Market** | **Profile** |
+| ![Market](docs/media/glow_market.png) | ![Profile](docs/media/glow_profile.png) |
 
 ## Features
 - **Live Map**: real-time friend locations, battery percentage, movement speed, and smart places.
